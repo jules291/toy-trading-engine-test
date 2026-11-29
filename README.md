@@ -9,3 +9,8 @@ Created made up buy and sell order and the engine decides who trades by followin
 - Trade price: Price of the order that was already waiting.
 - Quantity: Each match trades the smaller of the two remaining quantities. The new order can then move on to the next match.
 - Leftovers: Unfilled shares wait in the order book.
+
+## Limitations:
+
+-No order cancellation or market orders
+-No checks for invalid input
