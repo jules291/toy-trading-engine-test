@@ -12,5 +12,5 @@ Created made up buy and sell order and the engine decides who trades by followin
 
 ## Limitations:
 
--No order cancellation or market orders
--No checks for invalid input
+- No order cancellation or market orders
+- No checks for invalid input
