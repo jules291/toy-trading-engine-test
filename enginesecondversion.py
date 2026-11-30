@@ -31,3 +31,11 @@ def submit_order(order, buy_orders, sell_orders):
 
     if order["quantity"] > 0:
         same_side.append(order)
+
+def cancel_order(order_id, buy_orders, sell_orders):
+    for book in (buy_orders, sell_orders):
+        for order in book:
+            if order.get("id") == order_id:
+                book.remove(order)
+                return True
+    return False

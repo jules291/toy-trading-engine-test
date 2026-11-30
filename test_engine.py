@@ -1,4 +1,4 @@
-from enginesecondversion import submit_order
+from enginesecondversion import submit_order, cancel_order
 
 
 def order(side, price, quantity):
@@ -35,5 +35,16 @@ submit_order(order("sell", 10, 5), buys, sells)
 submit_order(order("buy", 10, 4), buys, sells)
 assert buys == []
 assert sells == [order("sell", 10, 4)]
+
+print("Test 5: Cancel order")
+buys, sells = [], []
+sell_order = order("sell", 10, 3)
+sell_order["id"] = 1
+submit_order(sell_order, buys, sells)
+assert cancel_order(1, buys, sells) == True
+assert sells == []
+submit_order(order("buy", 10, 3), buys, sells)
+assert buys == [order("buy", 10, 3)]
+assert cancel_order(99, buys, sells) == False
 
 print("All tests passed!")
